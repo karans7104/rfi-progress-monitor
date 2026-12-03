@@ -4,6 +4,8 @@ services:
     name: rfi-progress-monitor
     runtime: docker
     plan: free
+    dockerfilePath: ./rfi-progress-monitor/Dockerfile
+    dockerContext: ./rfi-progress-monitor
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
