@@ -8,6 +8,10 @@ only from approvals. The server enforces the order in which layers are built alo
 - **Case study:** Assignment 4 (Full Stack Developer)
 - **Variants built:** A (curing time), B (revoked approval) and D (minimum length). Each one can be switched on or off in *Admin → Variants & clock*, or with `VARIANTS=` at first start.
 
+# Demo Video
+https://github.com/user-attachments/assets/0237e718-5de1-4b1c-9e02-0135b996f3f7
+
+
 ---
 
 ## 1. Run it (one command)
