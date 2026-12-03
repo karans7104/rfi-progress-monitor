@@ -1,0 +1,19 @@
+{
+  "name": "rfi-progress-monitor",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "local": "npm run build -w web && cd server && tsx src/index.ts",
+    "dev": "npm run dev -w server & npm run dev -w web",
+    "build": "npm run build -w web && npm run build -w server",
+    "start": "npm run start -w server",
+    "test": "npm test -w server",
+    "seed:reset": "npm run seed:reset -w server",
+    "preview:demo": "cd server && PORT=4310 ../node_modules/.bin/tsx src/index.ts",
+    "panel": "npm run panel -w server"
+  }
+}

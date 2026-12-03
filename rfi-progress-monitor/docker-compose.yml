@@ -1,0 +1,34 @@
+# One command: docker compose up --build   ->  http://localhost:3000
+# Sample data is loaded automatically the first time (empty database).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: rfi
+      POSTGRES_PASSWORD: rfi
+      POSTGRES_DB: rfi
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rfi -d rfi"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgres://rfi:rfi@db:5432/rfi
+      JWT_SECRET: local-demo-secret-change-me
+      ALLOW_TEST_CLOCK: "true"
+      # Switch on your assigned variant(s) at first start, e.g. VARIANTS=A docker compose up --build
+      # (they can also be switched on later from Admin -> Variants & clock)
+      VARIANTS: ${VARIANTS:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
